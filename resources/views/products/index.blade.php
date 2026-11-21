@@ -35,7 +35,7 @@
             </article>
         </div>
     @empty
-        <div class="col-12"><div class="card card-body text-center py-5"><h2 class="h5">No products found</h2><p class="text-secondary mb-0">Try another search or check back later.</p></div></div>
+        <div class="col-12"><div class="card card-body text-center py-5"><h2 class="h5">No products found</h2><p class="text-secondary mb-3">Try a different search or category, or clear the filters to see all listings.</p><a class="btn btn-outline-primary align-self-center" href="{{ route('products.index') }}">Clear filters</a></div></div>
     @endforelse
 </div>
 <div class="mt-4">{{ $products->links('pagination::bootstrap-5') }}</div>

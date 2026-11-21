@@ -1,121 +1,92 @@
 # Online Shopping / E-Commerce System
 
-## Project Title
-**Online Shopping / E-Commerce System (e.g., Shopee / Lazada)**
+A Laravel storefront and order-management prototype. Customers can browse products, manage a cart, check out, and track delivery. Sellers manage listings and prepare paid orders. Administrators manage users, categories, and courier assignments. Couriers update shipment status.
 
-## Project Description
-The Online Shopping / E-Commerce System is a Laravel web application backed by a MySQL database. Customers can browse products, add products to a cart, check out, pay for orders, track deliveries, and review products. Sellers manage product listings and prepare orders. Administrators manage users and product listings, while couriers update shipment and delivery status.
+## Technology
 
-## Objectives
-- Make product browsing and purchasing convenient for customers.
-- Maintain cart, order, payment, and shipment records consistently.
-- Confirm orders only after successful payment.
-- Support seller order fulfillment and courier delivery updates.
-- Provide administrative management of users and product listings.
+- PHP 8.3 or later and Laravel 13
+- SQLite for local setup and automated tests; MySQL can be configured for a shared development database
+- Laravel Blade, Bootstrap 5.3 (loaded from jsDelivr), and Eloquent migrations
 
-## Key Features / Use Cases
-- **Customer:** Browse products, add to cart, checkout, make payment, track order, and review product.
-- **Seller:** Manage product listings and fulfill orders.
-- **Admin:** Manage users and product listings.
-- **Courier:** Update shipment and delivery status.
+The browser needs internet access to load Bootstrap from the CDN. The application does not currently build local frontend assets with Vite.
 
-## Technology Stack
-- **Backend framework:** Laravel (PHP)
-- **Database:** MySQL
-- **Frontend:** Laravel Blade templates, HTML, CSS, and JavaScript
-- **Styling:** Bootstrap (CDN or locally installed assets, as appropriate)
-- **Database access:** Laravel Eloquent ORM and migrations
-- **Version control:** Git and GitHub
-- **UML source format:** PlantUML (`.puml`) with PNG exports
+## Local setup
 
-## Project Structure
-```text
-ecommerce-capstone/
-├── app/                 # Laravel models, controllers, middleware, and services
-├── bootstrap/
-├── config/
-├── database/
-│   ├── migrations/      # MySQL schema migrations
-│   └── seeders/
-├── public/              # Public assets
-├── resources/
-│   └── views/           # Blade templates
-├── routes/
-│   └── web.php
-├── docs/
-│   └── uml/
-│       ├── use-case-diagram.png
-│       ├── class-diagram.png
-│       ├── sequence-diagram.png
-│       ├── activity-diagram.png
-│       └── *.puml       # Editable PlantUML source files
-├── .env.example
-├── composer.json
-├── artisan
-├── README.md
-└── README.pdf
-```
+1. Install PHP 8.3+, Composer, Git, and the `pdo_sqlite` PHP extension for the default SQLite setup. Clone the repository and install the PHP dependencies. Confirm that the CLI PHP configuration shown by `php --ini` loads `pdo_sqlite` (`php -m` should list it):
 
-## Setup / Execution Instructions
-These instructions describe the intended Laravel setup. They can be finalized after the actual Laravel project is initialized.
-
-1. Install a compatible PHP version, Composer, MySQL, and a local development environment such as Laravel Herd, XAMPP (with compatible PHP), or another supported setup.
-2. Create the Laravel project if it has not already been initialized:
-   ```bash
-   composer create-project laravel/laravel ecommerce-capstone
-   cd ecommerce-capstone
+   ```powershell
+   composer install
    ```
-3. Create a MySQL database, for example `ecommerce_capstone`.
-4. Copy `.env.example` to `.env` and configure the database values:
-   ```env
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=ecommerce_capstone
-   DB_USERNAME=your_mysql_username
-   DB_PASSWORD=your_mysql_password
+
+2. Create `.env` from `.env.example` if this is a fresh checkout. The example uses SQLite and the repository includes an empty `database/database.sqlite` file.
+
+   ```powershell
+   Copy-Item .env.example .env
    ```
-5. Generate the application key and run migrations:
-   ```bash
+
+   If the SQLite file is missing, create it with `New-Item -ItemType File database/database.sqlite` in PowerShell or `touch database/database.sqlite` in macOS/Linux.
+
+3. Generate the application key, apply the migrations, and load the local demo data:
+
+   ```powershell
    php artisan key:generate
-   php artisan migrate
+   php artisan migrate --seed
    ```
-6. Start the Laravel development server:
-   ```bash
+
+4. Start the Laravel development server:
+
+   ```powershell
    php artisan serve
    ```
-7. Open the local URL shown by Artisan in your browser.
 
-**Important:** Do not commit real credentials or secret keys. These commands are setup guidance; they do not mean that the application features have already been implemented.
+5. Open the URL printed by Artisan, usually `http://127.0.0.1:8000`.
 
-## UML Diagrams
+To use MySQL instead, update the `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` values in `.env` before migrating.
 
-### 1. Use Case Diagram
-![Use Case Diagram](docs/uml/use-case-diagram.png)
+## Demo accounts
 
-The four external actors are Customer, Seller, Admin, and Courier. Payment is modeled as a system function, not as a separate bank/payment-service actor.
+`php artisan migrate --seed` creates five local accounts and an eight-product catalog. All demo accounts use the password `password`.
 
-### 2. Class Diagram
-![Class Diagram](docs/uml/class-diagram.png)
+| Role | Email |
+| --- | --- |
+| Customer | `customer@example.com` |
+| Seller | `seller@example.com` |
+| Second seller | `seller2@example.com` |
+| Administrator | `admin@example.com` |
+| Courier | `courier@example.com` |
 
-The six core classes are Product, Cart, Order, User, Payment, and Shipment. The class diagram uses standard UML class compartments (name, attributes, operations), visibility symbols, association labels, and multiplicities. `User.role` distinguishes Customer, Seller, Admin, and Courier.
+These accounts and credentials are for local demonstration only. The demo seeder refuses to run when the application environment is `production`. Do not reuse these credentials or seed demo data in a deployed environment.
 
-### 3. Sequence Diagram
-![Sequence Diagram](docs/uml/sequence-diagram.png)
+The seeder is repeatable: it updates its own named accounts, categories, and products without duplicating them. Re-running it restores the example catalog values, including stock quantities.
 
-The sequence follows the required order: **Add to cart → Checkout → Payment → Order fulfillment → Delivery**. It uses participant headers, dashed lifelines, activation bars, call/return messages, and `alt` branches for stock/payment outcomes. The payment-failure alternative prevents order fulfillment until payment succeeds.
+## Demonstration workflow
 
-### 4. Activity Diagram
-![Activity Diagram](docs/uml/activity-diagram.png)
+1. Sign in as the customer, browse the catalog, and add an available product to the cart.
+2. Enter delivery details and place the order. Checkout checks stock before creating a pending-payment order.
+3. Choose a successful demo payment. Stock is deducted only after a successful attempt; a declined attempt leaves the order unpaid and stock unchanged.
+4. Sign in as the seller who owns the product and mark the paid order ready for shipment.
+5. Sign in as the administrator, assign the courier, and enter a tracking number.
+6. Sign in as the courier and update the shipment to in transit, then delivered. The order status follows the shipment status.
 
-The activity diagram uses UML swimlanes, an initial node, action nodes, decision diamonds with guarded paths, directed control flows, and a final node, similar to the provided sample. It includes stock validation and payment decision paths.
+Payment is simulated locally. No card or wallet details are collected, and the application is not connected to a payment provider.
 
-## Scope and Design Rules
-- The four actors are exactly **Customer, Seller, Admin, and Courier**.
-- Required customer use cases include **Browse products, Add to cart, Checkout, Track order, and Review product**. Seller, Admin, and Courier have supporting role-specific functions.
-- The sequence follows **Add to cart → Checkout → Payment → Order fulfillment → Delivery**.
-- The six core class concepts are exactly **Product, Cart, Order, User, Payment, and Shipment**.
-- No separate bank/payment-service actor is included.
-- A customer may place many orders; a seller may list many products; each order contains one or more purchased products; and an order can have a shipment after fulfillment preparation.
-- Stock is validated during checkout. A failed payment must not confirm the order or trigger seller fulfillment.
-- This package documents the proposed design. Implement the Laravel controllers, Eloquent models, migrations, validation, authorization, and Blade views as the next development step.
+## Tests
+
+Run the feature and unit test suites against an isolated in-memory SQLite database:
+
+```powershell
+php -d extension=pdo_sqlite vendor\bin\phpunit
+```
+
+If `pdo_sqlite` is already enabled in `php.ini`, `php artisan test` works as well.
+
+The end-to-end feature test covers cart stock validation, declined and successful demo payment, seller fulfillment, administrator courier assignment, and courier shipment transitions.
+
+## UML diagrams
+
+- [Use case diagram](docs/use-case-diagram.png)
+- [Class diagram](docs/class-diagram.png)
+- [Sequence diagram](docs/sequence-diagram.png)
+- [Activity diagram](docs/activity-diagram.png)
+
+The project roles are Customer, Seller, Admin, and Courier. Payment is represented as an application workflow. A failed payment does not confirm the order or begin fulfillment.

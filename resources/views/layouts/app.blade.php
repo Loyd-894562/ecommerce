@@ -6,12 +6,24 @@
     <title>@yield('title', 'Shop') · {{ config('app.name', 'Shop') }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
+        :root { color-scheme: light; }
         body { background: #f6f7fb; color: #182230; }
         .navbar-brand { font-weight: 700; letter-spacing: -.03em; }
         .page-shell { min-height: calc(100vh - 72px); }
-        .card { border: 1px solid #e7eaf0; border-radius: 1rem; }
-        .product-image { height: 220px; object-fit: cover; background: #edf0f5; }
+        .card { border: 1px solid #e7eaf0; border-radius: 1rem; box-shadow: 0 3px 14px rgb(24 34 48 / 4%); }
+        .product-image { height: 220px; object-fit: cover; background: linear-gradient(135deg, #edf2f8, #e2ebf5); }
         .muted-label { color: #697586; font-size: .875rem; }
+        .form-label { font-weight: 600; }
+        .form-control:focus, .form-select:focus { border-color: #7aa8f8; box-shadow: 0 0 0 .2rem rgb(13 110 253 / 14%); }
+        .checkout-submit { width: 100%; }
+        :focus-visible { outline: 3px solid #275efe; outline-offset: 2px; }
+        .status-panel { border-radius: .75rem; }
+        @media (max-width: 575.98px) {
+            .page-shell { padding-top: 1.25rem !important; }
+            .product-image { height: 190px; }
+            .navbar-nav.align-items-lg-center { align-items: stretch !important; }
+        }
+        @media (min-width: 576px) { .checkout-submit { width: auto; } }
     </style>
 </head>
 <body>
@@ -69,8 +81,8 @@
         </div>
     @endif
     @if ($errors->any())
-        <div class="alert alert-danger" role="alert">
-            <strong>Please review the form.</strong>
+        <div class="alert alert-danger status-panel" role="alert" aria-live="assertive" tabindex="-1">
+            <h2 class="h6 mb-0">Please review the form</h2>
             <ul class="mb-0 mt-2">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
