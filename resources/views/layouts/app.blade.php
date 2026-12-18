@@ -1,68 +1,72 @@
+@php($brandName = 'Cebu Market')
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Shop') · {{ config('app.name', 'Shop') }}</title>
+    <meta name="theme-color" content="#285c4d">
+    <title>@yield('title', 'Shop') | {{ $brandName }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        :root { color-scheme: light; }
-        body { background: #f6f7fb; color: #182230; }
-        .navbar-brand { font-weight: 700; letter-spacing: -.03em; }
-        .page-shell { min-height: calc(100vh - 72px); }
-        .card { border: 1px solid #e7eaf0; border-radius: 1rem; box-shadow: 0 3px 14px rgb(24 34 48 / 4%); }
-        .product-image { height: 220px; object-fit: cover; background: linear-gradient(135deg, #edf2f8, #e2ebf5); }
-        .muted-label { color: #697586; font-size: .875rem; }
-        .form-label { font-weight: 600; }
-        .form-control:focus, .form-select:focus { border-color: #7aa8f8; box-shadow: 0 0 0 .2rem rgb(13 110 253 / 14%); }
-        .checkout-submit { width: 100%; }
-        :focus-visible { outline: 3px solid #275efe; outline-offset: 2px; }
-        .status-panel { border-radius: .75rem; }
-        @media (max-width: 575.98px) {
-            .page-shell { padding-top: 1.25rem !important; }
-            .product-image { height: 190px; }
-            .navbar-nav.align-items-lg-center { align-items: stretch !important; }
-        }
-        @media (min-width: 576px) { .checkout-submit { width: auto; } }
-    </style>
+    <link href="{{ asset('css/storefront.css') }}" rel="stylesheet">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
-    <div class="container">
-        <a class="navbar-brand" href="{{ route('home') }}">{{ config('app.name', 'Shop') }}</a>
+<div class="announcement-bar">
+    <div class="container announcement-bar__inner">Good finds from local sellers, picked for everyday life.</div>
+</div>
+
+<nav class="navbar navbar-expand-xl site-navbar">
+    <div class="container gap-lg-3">
+        <a class="site-brand" href="{{ route('home') }}" aria-label="{{ $brandName }} home">
+            <span class="site-brand__mark" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 17.5 8.2 6.8l3.7 7.1 4-7.1L19 17.5M6.1 14.1h11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="site-brand__name">Cebu <span>Market</span></span>
+        </a>
+
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
+
         <div class="collapse navbar-collapse" id="mainNav">
-            <div class="navbar-nav me-auto">
-                <a class="nav-link" href="{{ route('products.index') }}">Products</a>
+            <div class="navbar-nav site-nav-links me-lg-2">
+                <a class="nav-link" href="{{ route('products.index') }}">Shop all</a>
                 @auth
                     <a class="nav-link" href="{{ route('dashboard') }}">Dashboard</a>
-                    @if (auth()->user()->hasRole('customer'))
-                        <a class="nav-link" href="{{ route('cart.index') }}">Cart</a>
-                    @endif
                     @if (in_array(auth()->user()->role, ['customer', 'seller', 'admin'], true))
                         <a class="nav-link" href="{{ route('orders.index') }}">Orders</a>
                     @endif
                     @if (in_array(auth()->user()->role, ['seller', 'admin'], true))
-                        <a class="nav-link" href="{{ route('manage.products.index') }}">Manage products</a>
+                        <a class="nav-link" href="{{ route('manage.products.index') }}">Listings</a>
                     @endif
                     @if (auth()->user()->hasRole('admin'))
-                        <a class="nav-link" href="{{ route('manage.categories.index') }}">Categories</a>
-                        <a class="nav-link" href="{{ route('manage.users.index') }}">Users</a>
                         <a class="nav-link" href="{{ route('manage.shipments.index') }}">Shipments</a>
                     @endif
                     @if (auth()->user()->hasRole('courier'))
-                        <a class="nav-link" href="{{ route('courier.shipments.index') }}">My deliveries</a>
+                        <a class="nav-link" href="{{ route('courier.shipments.index') }}">Deliveries</a>
                     @endif
                 @endauth
             </div>
-            <div class="navbar-nav align-items-lg-center gap-lg-2">
+
+            <form class="site-search flex-grow-1" method="GET" action="{{ route('products.index') }}" role="search">
+                <label class="visually-hidden" for="site-search">Search products</label>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <input id="site-search" name="search" type="search" value="{{ request('search') }}" placeholder="Search products and finds...">
+                <button type="submit">Search</button>
+            </form>
+
+            <div class="site-actions ms-lg-2">
                 @guest
-                    <a class="nav-link" href="{{ route('login') }}">Log in</a>
-                    <a class="btn btn-primary btn-sm" href="{{ route('register') }}">Create account</a>
+                    <a class="btn btn-link btn-sm text-decoration-none text-dark" href="{{ route('login') }}">Log in</a>
+                    <a class="btn btn-primary btn-sm px-3" href="{{ route('register') }}">Join the market</a>
                 @else
-                    <span class="nav-link text-secondary">{{ auth()->user()->name }} · {{ ucfirst(auth()->user()->role) }}</span>
+                    <span class="site-user">Hi, {{ auth()->user()->name }}</span>
+                    @if (auth()->user()->hasRole('customer'))
+                        @php($cartItemCount = auth()->user()->cart?->items()->sum('quantity') ?? 0)
+                        <a class="cart-link" href="{{ route('cart.index') }}" aria-label="Shopping cart, {{ $cartItemCount }} items">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 4.5h2l2 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4l1.3-6.1H7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.1" fill="currentColor"/><circle cx="18" cy="20" r="1.1" fill="currentColor"/></svg>
+                            <span class="cart-count">{{ $cartItemCount }}</span>
+                        </a>
+                    @endif
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button class="btn btn-outline-secondary btn-sm" type="submit">Log out</button>
@@ -73,9 +77,9 @@
     </div>
 </nav>
 
-<main class="container page-shell py-4 py-lg-5">
+<main class="container page-shell">
     @if (session('status'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <div class="alert alert-success alert-dismissible fade show status-panel" role="status">
             {{ session('status') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
@@ -92,6 +96,20 @@
     @endif
     @yield('content')
 </main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="site-footer__inner">
+            <a class="site-brand" href="{{ route('home') }}" aria-label="{{ $brandName }} home">
+                <span class="site-brand__mark" aria-hidden="true">CM</span>
+                <span class="site-brand__name">Cebu <span>Market</span></span>
+            </a>
+            <p class="site-footer__copy">A little marketplace for useful things, thoughtful makers, and the finds that make everyday life better.</p>
+            <a class="btn btn-outline-light btn-sm" href="{{ route('products.index') }}">Explore the shop</a>
+        </div>
+        <div class="site-footer__bottom"><span>&copy; {{ now()->year }} Cebu Market</span><span>Built for local shopping and seller stories.</span></div>
+    </div>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>

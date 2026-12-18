@@ -1,53 +1,175 @@
-# Online Shopping / E-Commerce System
+# Cebu Market: Online Shopping and E-Commerce System
 
-A Laravel storefront and order-management prototype. Customers can browse products, manage a cart, check out, and track delivery. Sellers manage listings and prepare paid orders. Administrators manage users, categories, and courier assignments. Couriers update shipment status.
+## Project overview
 
-## Technology
+Cebu Market is a Laravel based marketplace prototype for customers, independent sellers, administrators, and couriers. It addresses the need for one application that connects product discovery and ordering with seller fulfillment and delivery tracking. Customers can browse listings, place an order, make a simulated payment, and follow delivery progress. Sellers maintain their own listings and prepare paid orders, while administrators manage marketplace records and assign couriers.
 
-- PHP 8.3 or later and Laravel 13
-- SQLite for local setup and automated tests; MySQL can be configured for a shared development database
-- Laravel Blade, Bootstrap 5.3 (loaded from jsDelivr), and Eloquent migrations
+The application is intended for academic demonstration and local development. Its payment options are simulations; it is not a production payment or shipping service.
 
-The browser needs internet access to load Bootstrap from the CDN. The application does not currently build local frontend assets with Vite.
+## Project objectives
 
-## Local setup
+- Provide a clear product catalog with search, category filters, sorting, product details, stock availability, and reviews.
+- Support customer accounts, shopping carts, delivery details, order creation, and order tracking.
+- Give sellers tools to manage their own listings and prepare paid orders.
+- Give administrators tools to manage users, categories, listings, and courier assignments.
+- Give couriers a role specific queue for updating assigned deliveries.
+- Apply server side validation, role based access, and stock checks throughout the main order workflow.
 
-1. Install PHP 8.3+, Composer, Git, and the `pdo_sqlite` PHP extension for the default SQLite setup. Clone the repository and install the PHP dependencies. Confirm that the CLI PHP configuration shown by `php --ini` loads `pdo_sqlite` (`php -m` should list it):
+## Student information
+
+- **Student:** Jhon Lyod M. Catalan
+- **Course/program:** MIT
+- **Capstone subject:** Object-Oriented Software Development (OOSD)
+- **Year:** 1
+- **Section:** [Add your section before submission]
+
+## Submission links
+
+- **GitHub repository:** [Loyd-894562/ecommerce](https://github.com/Loyd-894562/ecommerce)
+- **Video presentation:** [Add the public or unlisted video URL]
+
+## Features by role
+
+### Customer
+
+- Register and sign in to a customer account.
+- Browse active products, search by product name, filter by category, and sort by newest or price.
+- View product descriptions, seller, availability, product reviews, and average rating.
+- Add products to a cart, change quantities, and remove items. Available stock is checked when adding to the cart and again during checkout.
+- Submit recipient and delivery address details and create an order.
+- Choose a successful demo card or wallet payment, or simulate a declined payment.
+- View order details, payment attempts, delivery details, and the order progress timeline.
+- Review a product after an order containing it has been delivered.
+
+### Seller
+
+- Create, update, activate/deactivate, and delete the seller's own product listings.
+- View orders that contain products owned by the seller.
+- Mark a paid order ready for shipment. This creates a pending shipment for the order.
+
+### Administrator
+
+- View marketplace totals and all orders.
+- Manage user accounts, categories, and product listings.
+- View shipments, assign a courier, and enter a unique tracking number.
+- Mark an eligible paid order ready for shipment.
+
+### Courier
+
+- View only shipments assigned to the signed-in courier.
+- Mark an assigned shipment in transit and then delivered. The related order status and shipment timestamps update with these transitions.
+
+## Technology stack
+
+- **PHP 8.3+** and **Laravel 13** (`laravel/framework` `^13.17`)
+- **Laravel Blade** server-rendered templates and **Eloquent ORM**
+- **Bootstrap 5.3.3** from jsDelivr and the custom storefront stylesheet at `public/css/storefront.css`
+- **SQLite** for the default local database; **MySQL** can be configured in `.env`
+- **Composer** for PHP dependencies
+- **PHPUnit** for the included feature tests
+- **Git** and **GitHub** for source control and submission
+
+The storefront loads Bootstrap CSS and JavaScript from a CDN, so the browser needs internet access for those styles and interactive components. The current Blade layout loads the custom CSS directly from `public/`; Vite is present in the repository package configuration but is not needed to run the storefront as currently wired.
+
+## Software design and architecture
+
+The application follows Laravel's Model-View-Controller structure:
+
+1. **Routes** in `routes/web.php` map browser requests to controller actions and group protected operations behind authentication and role middleware.
+2. **Controllers** validate requests and coordinate application work. For example, `CheckoutController` creates an order inside a database transaction, while `PaymentController` records the demo payment and updates stock after a successful result.
+3. **Eloquent models** represent marketplace entities and their database relationships.
+4. **Blade views** in `resources/views/` render the storefront, role dashboards, management screens, and order flow. Shared layout and checkout steps are implemented as reusable templates.
+5. **Migrations** in `database/migrations/` define the relational schema. `DemoStoreSeeder` supplies repeatable local demo accounts, categories, and products.
+
+Role authorization is enforced on the server through authenticated route groups, the `role` middleware, and ownership checks in controllers. Form input is validated before it is saved. Checkout and successful payment use database transactions and request row locks while rechecking stock and changing order state. The database driver determines the locking behavior available at runtime.
+
+### Main domain relationships
+
+- A **User** can act as a customer, seller, administrator, or courier. A seller owns many **Products**; a customer has one **Cart**, can place many **Orders**, and can write **Reviews**; a courier can be assigned many **Shipments**.
+- A **Product** belongs to a seller and optionally a **Category**. Products can appear in many carts through **CartItems** and in many orders through **OrderItems**.
+- An **Order** belongs to its customer, contains **OrderItems**, may have multiple **Payments** (including failed attempts), and can have one **Shipment**.
+- A **Shipment** belongs to an order and may be assigned to a courier. Its status drives the order's delivery status.
+
+The implementation uses Laravel's MVC conventions and Eloquent's Active Record style model/ORM. It separates HTTP handling, domain data and relationships, and presentation. It does not depend on a separate frontend API or a third-party payment provider.
+
+### Object-oriented principles demonstrated
+
+- **Encapsulation:** model classes define fillable fields, casts, relationships, and domain helpers such as `Product::isAvailable()` and `Cart::calculateTotal()`.
+- **Abstraction:** controllers and views use Eloquent relationships and model methods instead of duplicating raw SQL for common domain operations.
+- **Separation of responsibilities:** routes, middleware, controllers, models, migrations, seeders, and Blade templates each have distinct roles in the application.
+- **Composition through relationships:** orders are built from order items and payments, and shipments connect delivery work to an order and courier.
+
+### Diagrams
+
+The project includes design diagrams in `docs/`:
+
+| Diagram | File |
+| --- | --- |
+| Use case diagram | [docs/use-case-diagram.png](docs/use-case-diagram.png) |
+| Class diagram | [docs/class-diagram.png](docs/class-diagram.png) |
+| Sequence diagram | [docs/sequence-diagram.png](docs/sequence-diagram.png) |
+| Activity diagram | [docs/activity-diagram.png](docs/activity-diagram.png) |
+
+## Screenshots
+
+The checked-in screenshots show the public catalog and a product detail page from the seeded local application. Capture the customer cart/checkout, order tracking, seller order management, administrator shipment assignment, and courier delivery queue during the video walkthrough. Do not include real customer data or payment details.
+
+### Product catalog
+
+![Cebu Market catalog showing search, category browsing, sorting, and demo products](docs/screenshots/catalog.png)
+
+### Product details
+
+![Bluetooth Earbuds detail page showing seller, price, stock, and add-to-cart prompt](docs/screenshots/product-details.png)
+
+## Installation and setup
+
+### Requirements
+
+- PHP 8.3 or later with the `pdo_sqlite` extension enabled for the default SQLite setup
+- Composer
+- Git
+- A modern browser
+
+### Run locally (PowerShell)
+
+1. Clone the repository and open a terminal in its root directory. Install the PHP dependencies:
 
    ```powershell
+   git clone <repository-url>
+   cd ecommerce
    composer install
    ```
 
-2. Create `.env` from `.env.example` if this is a fresh checkout. The example uses SQLite and the repository includes an empty `database/database.sqlite` file.
+2. Create the environment file if it does not already exist:
 
    ```powershell
    Copy-Item .env.example .env
    ```
 
-   If the SQLite file is missing, create it with `New-Item -ItemType File database/database.sqlite` in PowerShell or `touch database/database.sqlite` in macOS/Linux.
-
-3. Generate the application key, apply the migrations, and load the local demo data:
+3. Ensure the SQLite database file exists, generate the application key, then create the schema and demo data:
 
    ```powershell
+   if (-not (Test-Path database/database.sqlite)) { New-Item -ItemType File database/database.sqlite }
    php artisan key:generate
    php artisan migrate --seed
    ```
 
-4. Start the Laravel development server:
+4. Start the development server:
 
    ```powershell
    php artisan serve
    ```
 
-5. Open the URL printed by Artisan, usually `http://127.0.0.1:8000`.
+5. Open the local URL printed by Artisan, usually `http://127.0.0.1:8000`.
 
-To use MySQL instead, update the `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` values in `.env` before migrating.
+For a shared MySQL database, update `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` in `.env` before running the migrations.
 
-## Demo accounts
+### Demo accounts
 
-`php artisan migrate --seed` creates five local accounts and an eight-product catalog. All demo accounts use the password `password`.
+The local demo seeder creates five role accounts and an eight product catalog across five categories. Each account uses the password `password`.
 
-| Role | Email |
+| Role | Demo email |
 | --- | --- |
 | Customer | `customer@example.com` |
 | Seller | `seller@example.com` |
@@ -55,38 +177,79 @@ To use MySQL instead, update the `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATA
 | Administrator | `admin@example.com` |
 | Courier | `courier@example.com` |
 
-These accounts and credentials are for local demonstration only. The demo seeder refuses to run when the application environment is `production`. Do not reuse these credentials or seed demo data in a deployed environment.
+These accounts are for local demonstration only. The seeder refuses to run in the production environment. Do not use these credentials or seed demo data in a deployed environment. The seeder is repeatable and restores its sample catalog values, including stock quantities, when rerun.
 
-The seeder is repeatable: it updates its own named accounts, categories, and products without duplicating them. Re-running it restores the example catalog values, including stock quantities.
+The catalog uses locally stored representative sample photos. See [docs/product-photo-credits.md](docs/product-photo-credits.md) for image sources and replacement guidance.
 
-## Demonstration workflow
+The project-specific storefront design notes are in [.agents/skills/ecommerce/SKILL.md](.agents/skills/ecommerce/SKILL.md).
 
-1. Sign in as the customer, browse the catalog, and add an available product to the cart.
-2. Enter delivery details and place the order. Checkout checks stock before creating a pending-payment order.
-3. Choose a successful demo payment. Stock is deducted only after a successful attempt; a declined attempt leaves the order unpaid and stock unchanged.
-4. Sign in as the seller who owns the product and mark the paid order ready for shipment.
-5. Sign in as the administrator, assign the courier, and enter a tracking number.
-6. Sign in as the courier and update the shipment to in transit, then delivered. The order status follows the shipment status.
+## End-to-end demonstration flow
 
-Payment is simulated locally. No card or wallet details are collected, and the application is not connected to a payment provider.
+The recommended demonstration exercises the full path from product discovery to delivery:
+
+1. Sign in as `customer@example.com` and browse, search, filter, or sort the product catalog.
+2. Open a product, review its price and stock, then add an available quantity to the cart.
+3. Update the cart if needed and continue to checkout. Enter recipient and delivery address details.
+4. Checkout rechecks the requested stock and creates an order with `pending_payment` status. Stock is not reduced at this step.
+5. Optionally select the declined demo payment first. The failed attempt is recorded, but the order stays unpaid and stock remains unchanged. Then retry with the demo card or wallet option. A successful simulated payment records a paid attempt, reduces stock, clears the purchased cart quantity, and moves the order to `processing`.
+6. Sign in as the seller who owns the ordered product and open the order. Mark the paid order ready for shipment; the application creates a pending shipment.
+7. Sign in as the administrator, open shipment management, assign the demo courier, and enter a tracking number.
+8. Sign in as the courier, open the assigned delivery queue, and update the shipment to `in_transit`, then `delivered`. The order status follows those transitions.
+9. Return to the customer account to show the order timeline and delivery details. After delivery, the customer can submit a product review.
+
+Use a fresh order or reset/reseed the local database for repeated recordings because successful demo payments reduce catalog stock.
+
+## Payment and delivery behavior
+
+Payment choices are local simulations: `demo_card` and `demo_wallet` succeed, while `demo_declined` records a failure. The application does not collect card or wallet details and does not connect to a payment processor. No real transaction is made. The current checkout sets the shipping fee to zero. Courier assignment and tracking are entered by an administrator; no external shipping carrier API is connected.
+
+## Repository structure
+
+```text
+app/Http/Controllers/    Request handling and workflow logic
+app/Http/Middleware/     Role access control
+app/Models/              Marketplace entities and relationships
+database/migrations/     Relational schema
+database/seeders/        Local demo accounts and catalog
+docs/                    Design diagrams, photo credits, reports, and screenshots
+public/css/              Storefront stylesheet
+public/images/products/  Locally stored demo product photos
+resources/views/         Blade pages and shared partials
+routes/web.php           Web routes and role protected route groups
+tests/                   PHPUnit feature and unit tests
+```
 
 ## Tests
 
-Run the feature and unit test suites against an isolated in-memory SQLite database:
+The feature tests include the customer-to-courier order lifecycle, stock validation, checkout validation, role access restrictions, and repeatable demo seeding. If `pdo_sqlite` is enabled in the CLI PHP configuration, run:
 
 ```powershell
 php -d extension=pdo_sqlite vendor\bin\phpunit
 ```
 
-If `pdo_sqlite` is already enabled in `php.ini`, `php artisan test` works as well.
+## Known limitations
 
-The end-to-end feature test covers cart stock validation, declined and successful demo payment, seller fulfillment, administrator courier assignment, and courier shipment transitions.
+- Payment is simulated and is not connected to a payment processor.
+- Shipping fee is currently zero; there is no carrier integration or automatic shipping quote.
+- Courier assignment and tracking numbers are managed manually by an administrator.
+- An order may contain products from multiple sellers, but fulfillment and shipment are currently tracked at the whole-order level rather than split into separate seller shipments.
+- Demo product photos are representative and may not depict the exact product a seller would deliver.
+- The current application is a local academic prototype; production hosting, monitoring, privacy controls, and operational procedures are outside its current scope.
+- The dashboard presents role specific activity and counts. A dedicated analytics/report export module is not included.
 
-## UML diagrams
+## Future improvements
 
-- [Use case diagram](docs/use-case-diagram.png)
-- [Class diagram](docs/class-diagram.png)
-- [Sequence diagram](docs/sequence-diagram.png)
-- [Activity diagram](docs/activity-diagram.png)
+- Integrate a payment provider using its supported sandbox and production flows.
+- Add shipping quotes and carrier status updates through a courier API.
+- Split multi-seller orders into seller-specific fulfillment and payout records.
+- Add downloadable sales, inventory, and order reports for sellers and administrators.
+- Add notifications for payment, fulfillment, and delivery status changes.
+- Add pagination/search improvements and broader automated coverage for management workflows.
+- Replace representative catalog images with seller supplied photos and product information.
 
-The project roles are Customer, Seller, Admin, and Courier. Payment is represented as an application workflow. A failed payment does not confirm the order or begin fulfillment.
+## Capstone video script
+
+The companion read-aloud script follows the presentation structure in the capstone guidelines and contains a customer-to-courier walkthrough, technical explanation, and README walkthrough:
+
+- [Open the presentation script (Markdown)](docs/capstone-video-presentation-script.md)
+- [Download the presentation script (PDF)](docs/capstone-video-presentation-script.pdf)

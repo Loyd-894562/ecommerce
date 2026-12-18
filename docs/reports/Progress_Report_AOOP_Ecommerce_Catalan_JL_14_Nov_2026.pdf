@@ -1,0 +1,87 @@
+%PDF-1.4
+%PDF
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 4679 >>
+stream
+0.067 0.149 0.227 rg 0 602 612 190 re f
+0.196 0.769 0.78 rg 0 602 6 190 re f
+BT /F2 9 Tf 0.404 0.847 0.851 rg 1 0 0 1 48 758 Tm (AOOP  /  WEEKLY PROJECT UPDATE) Tj ET
+BT /F2 21 Tf 1 1 1 rg 1 0 0 1 48 726 Tm (Online Shopping / E-Commerce System) Tj ET
+BT /F2 9.5 Tf 0.761 0.824 0.878 rg 1 0 0 1 48 704 Tm (PROGRESS REPORT  |  14 NOVEMBER 2026) Tj ET
+BT /F2 10 Tf 1 1 1 rg 1 0 0 1 48 674 Tm (Jhon Lyod M. Catalan) Tj ET
+BT /F1 9 Tf 0.761 0.824 0.878 rg 1 0 0 1 48 658 Tm (Cebu Institute of Technology - University) Tj ET
+0.227 0.322 0.404 RG 0.8 w 48 643 m 564 643 l S
+BT /F2 8 Tf 0.404 0.847 0.851 rg 1 0 0 1 48 624 Tm (STATUS) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 91 624 Tm (Core prototype workflows are present; validation and testing remain.) Tj ET
+0.933 0.965 0.969 rg 48 531 516 58 re f
+0.157 0.651 0.667 rg 48 531 4 58 re f
+BT /F2 8.3 Tf 0.082 0.486 0.514 rg 1 0 0 1 62 569 Tm (REPORTING NOTE) Tj ET
+BT /F1 8.8 Tf 0.204 0.282 0.357 rg 1 0 0 1 62 553 Tm (The available repository history records no commits after 7 November. Further implementation work during 8-14 November) Tj ET
+BT /F1 8.8 Tf 0.204 0.282 0.357 rg 1 0 0 1 62 541.7 Tm (cannot be verified from the files provided. This update carries forward the last confirmed state and identifies the next) Tj ET
+BT /F1 8.8 Tf 0.204 0.282 0.357 rg 1 0 0 1 62 530.4 Tm (steps.) Tj ET
+BT /F2 9.5 Tf 0.082 0.486 0.514 rg 1 0 0 1 54 501.1 Tm (CONFIRMED IMPLEMENTATION) Tj ET
+0.157 0.651 0.667 rg 56 487.10000000000014 4 4 re f
+BT /F1 9.1 Tf 0.224 0.294 0.365 rg 1 0 0 1 68 485.1 Tm (Customer shopping: product browsing, name search and category filtering, product details, registration and login, cart) Tj ET
+BT /F1 9.1 Tf 0.224 0.294 0.365 rg 1 0 0 1 68 472.9 Tm (updates/removal, and delivery details at checkout.) Tj ET
+0.157 0.651 0.667 rg 56 458.70000000000016 4 4 re f
+BT /F1 9.1 Tf 0.224 0.294 0.365 rg 1 0 0 1 68 456.7 Tm (Order and payment flow: checkout validates stock and creates an order. Local demo payments simulate success or decline;) Tj ET
+BT /F1 9.1 Tf 0.224 0.294 0.365 rg 1 0 0 1 68 444.5 Tm (only successful attempts reduce stock and move the order into processing.) Tj ET
+0.157 0.651 0.667 rg 56 430.3000000000002 4 4 re f
+BT /F1 9.1 Tf 0.224 0.294 0.365 rg 1 0 0 1 68 428.3 Tm (Role workflows: access is separated for customers, sellers, administrators, and couriers. Sellers manage listings and) Tj ET
+BT /F1 9.1 Tf 0.224 0.294 0.365 rg 1 0 0 1 68 416.1 Tm (prepare orders; administrators manage users, categories, and shipments.) Tj ET
+0.157 0.651 0.667 rg 56 401.9000000000002 4 4 re f
+BT /F1 9.1 Tf 0.224 0.294 0.365 rg 1 0 0 1 68 399.9 Tm (Delivery: administrators assign couriers and tracking numbers; couriers can update assigned shipments to in transit and) Tj ET
+BT /F1 9.1 Tf 0.224 0.294 0.365 rg 1 0 0 1 68 387.7 Tm (delivered.) Tj ET
+BT /F2 9.5 Tf 0.082 0.486 0.514 rg 1 0 0 1 54 367.5 Tm (REMAINING WORK) Tj ET
+0.157 0.651 0.667 rg 56 353.5000000000002 4 4 re f
+BT /F1 9.1 Tf 0.224 0.294 0.365 rg 1 0 0 1 68 351.5 Tm (Payment remains a local simulation; no external provider or real transaction settlement is connected.) Tj ET
+0.157 0.651 0.667 rg 56 337.30000000000024 4 4 re f
+BT /F1 9.1 Tf 0.224 0.294 0.365 rg 1 0 0 1 68 335.3 Tm (Tests are still Laravel starter examples. Add feature checks for role access, cart/stock rules, payment outcomes, and) Tj ET
+BT /F1 9.1 Tf 0.224 0.294 0.365 rg 1 0 0 1 68 323.1 Tm (shipment status changes.) Tj ET
+0.157 0.651 0.667 rg 56 308.90000000000026 4 4 re f
+BT /F1 9.1 Tf 0.224 0.294 0.365 rg 1 0 0 1 68 306.9 Tm (The seeder creates a sample user but no product/category catalog. Add representative data and verify a clean setup.) Tj ET
+BT /F2 9.5 Tf 0.082 0.486 0.514 rg 1 0 0 1 54 287.7 Tm (PLAN FOR THE NEXT REPORTING PERIOD) Tj ET
+0.157 0.651 0.667 rg 56 273.7000000000003 4 4 re f
+BT /F1 9.1 Tf 0.224 0.294 0.365 rg 1 0 0 1 68 271.7 Tm (Seed a representative catalog and role accounts; confirm migrations and seeding from a clean database.) Tj ET
+0.157 0.651 0.667 rg 56 257.5000000000003 4 4 re f
+BT /F1 9.1 Tf 0.224 0.294 0.365 rg 1 0 0 1 68 255.5 Tm (Walk through the customer-to-courier flow end to end, record results, and fix defects found.) Tj ET
+0.157 0.651 0.667 rg 56 241.3000000000003 4 4 re f
+BT /F1 9.1 Tf 0.224 0.294 0.365 rg 1 0 0 1 68 239.3 Tm (Polish empty, validation, and error states; review responsive layout; update setup and verification notes.) Tj ET
+0.863 0.894 0.925 RG 0.8 w 48 43 m 564 43 l S
+BT /F1 7.7 Tf 0.443 0.506 0.58 rg 1 0 0 1 48 27 Tm (Evidence: 7 Nov report + repository history \(latest recorded commit: 7 Nov 2026\).) Tj ET
+BT /F2 7.7 Tf 0.443 0.506 0.58 rg 1 0 0 1 441 27 Tm (AOOP  |  14 NOV 2026) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Title (AOOP Progress Report - 14 November 2026) /Author (Jhon Lyod M. Catalan) /Subject (Online Shopping / E-Commerce System) /Creator (Project progress report) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000014 00000 n 
+0000000063 00000 n 
+0000000120 00000 n 
+0000000256 00000 n 
+0000004986 00000 n 
+0000005083 00000 n 
+0000005185 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+5368
+%%EOF

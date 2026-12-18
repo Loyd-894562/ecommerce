@@ -7,6 +7,8 @@
     <div class="col-lg-7">
         <p class="text-primary fw-semibold mb-1">CHECKOUT</p>
         <h1 class="h2 mb-4">Delivery details</h1>
+        @include('partials.checkout-steps', ['currentStep' => 2])
+        <p class="text-secondary mb-3">Tell us where to send your order. You can review the total before the demo payment.</p>
         <div class="card"><div class="card-body p-3 p-md-4">
             <form method="POST" action="{{ route('checkout.store') }}">
                 @csrf
@@ -52,7 +54,10 @@
                     <textarea class="form-control @error('notes') is-invalid @enderror" id="notes" name="notes" rows="3" @if ($errors->has('notes')) aria-invalid="true" aria-describedby="notes-error" @endif>{{ old('notes') }}</textarea>
                     @error('notes')<div class="invalid-feedback" id="notes-error">{{ $message }}</div>@enderror
                 </div>
-                <button class="btn btn-primary checkout-submit" type="submit">Review order and continue to payment</button>
+                <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+                    <button class="btn btn-primary checkout-submit" type="submit">Continue to payment</button>
+                    <a class="text-decoration-none fw-semibold" href="{{ route('cart.index') }}">Back to cart</a>
+                </div>
             </form>
         </div></div>
     </div>

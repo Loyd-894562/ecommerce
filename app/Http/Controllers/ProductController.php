@@ -17,6 +17,7 @@ class ProductController extends Controller
         $filters = $request->validate([
             'search' => ['nullable', 'string', 'max:100'],
             'category' => ['nullable', 'integer', 'exists:categories,id'],
+            'sort' => ['nullable', Rule::in(['newest', 'price_asc', 'price_desc'])],
         ]);
 
         $products = Product::query()
@@ -27,10 +28,15 @@ class ProductController extends Controller
             })
             ->when($filters['category'] ?? null, function ($query, int $categoryId): void {
                 $query->where('category_id', $categoryId);
-            })
-            ->orderByDesc('id')
-            ->paginate(12)
-            ->withQueryString();
+            });
+
+        match ($filters['sort'] ?? 'newest') {
+            'price_asc' => $products->orderBy('price')->orderByDesc('id'),
+            'price_desc' => $products->orderByDesc('price')->orderByDesc('id'),
+            default => $products->orderByDesc('id'),
+        };
+
+        $products = $products->paginate(12)->withQueryString();
 
         $categories = Category::query()->orderBy('name')->get();
 
@@ -44,14 +50,28 @@ class ProductController extends Controller
 
         abort_if($product->status !== 'active' && ! $canManage, 404);
 
-        $product->load(['category', 'seller', 'reviews.user']);
+        $product->load(['category', 'seller']);
+        $reviewSummary = $product->reviews()
+            ->selectRaw('COUNT(*) as reviews_count, AVG(rating) as reviews_avg_rating')
+            ->first();
+        $product->setAttribute('reviews_count', (int) $reviewSummary->reviews_count);
+        $product->setAttribute('reviews_avg_rating', $reviewSummary->reviews_avg_rating);
+
         $canReview = $user?->hasRole('customer')
             && $user->orders()
                 ->where('status', 'delivered')
                 ->whereHas('items', fn ($query) => $query->where('product_id', $product->id))
                 ->exists();
 
-        return view('products.show', compact('canManage', 'canReview', 'product'));
+        $myReview = $canReview
+            ? $product->reviews()->where('user_id', $user->id)->first()
+            : null;
+        $reviews = $product->reviews()
+            ->with('user')
+            ->latest()
+            ->simplePaginate(8);
+
+        return view('products.show', compact('canManage', 'canReview', 'myReview', 'product', 'reviews'));
     }
 
     public function manage(Request $request): View

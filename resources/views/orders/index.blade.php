@@ -8,7 +8,11 @@
 @forelse ($orders as $order)
     <tr><td class="fw-semibold">{{ $order->order_number }}</td>@if (! $user->hasRole('customer'))<td>{{ $order->user->name }}</td>@endif<td>{{ $order->created_at->format('M j, Y') }}</td><td><span class="badge text-bg-light border">{{ str_replace('_', ' ', ucfirst($order->status)) }}</span></td><td>₱{{ number_format((float) $order->total_amount, 2) }}</td><td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ route('orders.show', $order) }}">View order</a></td></tr>
 @empty
-    <tr><td class="text-center text-secondary py-5" colspan="{{ $user->hasRole('customer') ? 5 : 6 }}">No orders yet.</td></tr>
+    <tr><td class="text-center text-secondary py-5" colspan="{{ $user->hasRole('customer') ? 5 : 6 }}">
+        <p class="fw-semibold text-dark mb-1">{{ $user->hasRole('customer') ? 'No orders yet' : 'Nothing to show yet' }}</p>
+        <p class="mb-3">{{ $user->hasRole('customer') ? 'When you place an order, you can follow its progress here.' : 'Orders will appear here when customers check out.' }}</p>
+        @if ($user->hasRole('customer'))<a class="btn btn-primary btn-sm" href="{{ route('products.index') }}">Explore the shop</a>@endif
+    </td></tr>
 @endforelse
 </tbody></table></div></div><div class="mt-4">{{ $orders->links('pagination::bootstrap-5') }}</div>
 @endsection

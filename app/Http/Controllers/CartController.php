@@ -17,7 +17,7 @@ class CartController extends Controller
     public function index(Request $request): View
     {
         $cart = $this->cartFor($request->user());
-        $cart->load('items.product');
+        $cart->load('items.product.category');
 
         return view('cart.index', compact('cart'));
     }
