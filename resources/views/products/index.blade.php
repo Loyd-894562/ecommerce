@@ -3,42 +3,64 @@
 @section('title', 'Shop local finds')
 
 @section('content')
-@if (! request()->filled('search') && ! request()->filled('category'))
+@if (request()->routeIs('home') && ! request()->filled('search') && ! request()->filled('category'))
     <section class="store-hero" aria-labelledby="store-hero-title">
-        <div class="store-hero__copy">
-            <span class="store-hero__eyebrow">The Cebu Market edit</span>
-            <h1 id="store-hero-title">Good things.<br>Better finds.</h1>
-            <p>Meet useful, lovely things from local sellers. Find a new favorite for your home, your desk, and everywhere in between.</p>
-            <a class="btn btn-primary px-4 py-2" href="#catalog">Explore the shop</a>
-            <div class="store-hero__note">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.1 5.8L20 11l-5.9 2.2L12 19l-2.1-5.8L4 11l5.9-2.2L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m19 17 .8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8L19 17Z" fill="currentColor"/></svg>
-                Small-shop spirit. Thoughtful everyday picks.
+        <video class="store-hero__video" muted loop playsinline preload="none" poster="{{ asset('images/cebu-market-products-poster.jpg') }}" aria-hidden="true" tabindex="-1">
+            <source src="{{ asset('videos/cebu-market-products.mp4') }}" type="video/mp4">
+        </video>
+        <div class="store-hero__scrim" aria-hidden="true"></div>
+        <div class="store-hero__inner">
+            <div class="store-hero__copy" data-reveal>
+                <span class="store-hero__eyebrow">Cebu Market · Local finds</span>
+                <h1 id="store-hero-title">Useful finds, for every day.</h1>
+                <p>Explore products for home, work, and days out, from local sellers.</p>
+                <a class="btn store-hero__cta px-4 py-2" href="#catalog">Browse products</a>
             </div>
         </div>
-        <div class="store-hero__art" aria-hidden="true">
-            <div class="hero-orbit"></div>
-            <span class="hero-spark">✳</span>
-            <div class="hero-bag"><span class="hero-bag__mark">c</span></div>
-            <div class="hero-sticker">Local<br>good finds</div>
+        <a class="store-hero__scroll" href="#home-discovery" aria-label="Scroll to browse categories">
+            <span>Explore the market</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v15m0 0 6-6m-6 6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+    </section>
+@endif
+
+@if (request()->routeIs('home') && ! request()->filled('search') && ! request()->filled('category'))
+    <section class="store-discovery" id="home-discovery" aria-labelledby="discovery-heading">
+        <div class="store-discovery__inner">
+            <div class="store-discovery__intro" data-reveal>
+                <span class="store-discovery__eyebrow">Good things, found nearby</span>
+                <h2 id="discovery-heading">Find something for every part of your day.</h2>
+            </div>
+@endif
+
+<section class="{{ request()->routeIs('home') && ! request()->filled('search') && ! request()->filled('category') ? 'store-home-categories' : '' }}" aria-labelledby="category-heading">
+    <div class="section-heading" data-reveal>
+        <div><span class="muted-label">A little bit of everything</span><h2 id="category-heading">Browse by category</h2></div>
+    </div>
+    <div class="category-carousel" data-category-carousel>
+        <button class="category-carousel__control category-carousel__control--previous" type="button" aria-label="Scroll categories left" aria-controls="category-strip" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <nav class="category-strip" id="category-strip" aria-label="Shop by category" tabindex="0">
+            <a class="category-pill {{ request('category') ? '' : 'is-active' }}" href="{{ route('products.index', request('search') ? ['search' => request('search')] : []) }}">All finds</a>
+            @foreach ($categories as $category)
+                <a class="category-pill {{ (string) request('category') === (string) $category->id ? 'is-active' : '' }}" href="{{ route('products.index', array_filter(['search' => request('search'), 'category' => $category->id])) }}">{{ $category->name }}</a>
+            @endforeach
+        </nav>
+        <button class="category-carousel__control category-carousel__control--next" type="button" aria-label="Scroll categories right" aria-controls="category-strip" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+    </div>
+</section>
+
+@if (request()->routeIs('home') && ! request()->filled('search') && ! request()->filled('category'))
         </div>
     </section>
 @endif
 
-<section aria-labelledby="category-heading">
+<section id="catalog" aria-labelledby="catalog-heading" data-reveal>
     <div class="section-heading">
-        <div><span class="muted-label">A little bit of everything</span><h2 id="category-heading">Browse by category</h2></div>
-    </div>
-    <nav class="category-strip" aria-label="Shop by category">
-        <a class="category-pill {{ request('category') ? '' : 'is-active' }}" href="{{ route('products.index', request('search') ? ['search' => request('search')] : []) }}">All finds</a>
-        @foreach ($categories as $category)
-            <a class="category-pill {{ (string) request('category') === (string) $category->id ? 'is-active' : '' }}" href="{{ route('products.index', array_filter(['search' => request('search'), 'category' => $category->id])) }}">{{ $category->name }}</a>
-        @endforeach
-    </nav>
-</section>
-
-<section id="catalog" aria-labelledby="catalog-heading">
-    <div class="section-heading">
-        <div><span class="muted-label">The latest from our sellers</span><h2 id="catalog-heading">{{ request('search') ? 'Search results' : 'Fresh finds' }}</h2></div>
+        <div><span class="muted-label">The latest from our sellers</span><h2 id="catalog-heading">{{ request('search') ? 'Search results for “'.request('search').'”' : 'Fresh finds' }}</h2></div>
         @auth
             @if (in_array(auth()->user()->role, ['seller', 'admin'], true))
                 <a class="btn btn-outline-primary btn-sm" href="{{ route('manage.products.index') }}">Manage listings</a>
@@ -63,13 +85,11 @@
 
     <div class="row product-grid">
         @forelse ($products as $product)
-            <div class="col-6 col-md-4 col-xl-3">
+            <div class="col-6 col-md-4 col-xl-3" data-reveal style="--reveal-delay: {{ min(($loop->index % 8) * 35, 245) }}ms">
                 <article class="product-card">
                     <a class="product-card__visual" href="{{ route('products.show', $product) }}" aria-label="View {{ $product->name }}">
                         @include('products._product-art', ['product' => $product])
-                        @if ($product->stock_quantity > 0 && $product->stock_quantity <= 4)
-                            <span class="product-badge">Only {{ $product->stock_quantity }} left</span>
-                        @elseif ($product->stock_quantity < 1)
+                        @if ($product->stock_quantity < 1)
                             <span class="product-badge">Sold out</span>
                         @endif
                     </a>
@@ -105,7 +125,7 @@
                 <div class="card card-body text-center py-5">
                     <span class="muted-label mb-2">No match this time</span>
                     <h2 class="h4">No products found</h2>
-                    <p class="text-secondary mb-3">Try a different search or category, or clear the filters to see every listing.</p>
+                    <p class="text-secondary mb-3">Try another product name, detail, category, or seller, or clear the filters to see every listing.</p>
                     <a class="btn btn-primary align-self-center px-4" href="{{ route('products.index') }}">Clear filters</a>
                 </div>
             </div>

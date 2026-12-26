@@ -24,7 +24,13 @@ class ProductController extends Controller
             ->with(['category', 'seller'])
             ->where('status', 'active')
             ->when($filters['search'] ?? null, function ($query, string $search): void {
-                $query->where('name', 'like', '%'.$search.'%');
+                $term = '%'.$search.'%';
+                $query->where(function ($matches) use ($term): void {
+                    $matches->where('name', 'like', $term)
+                        ->orWhere('description', 'like', $term)
+                        ->orWhereHas('category', fn ($category) => $category->where('name', 'like', $term))
+                        ->orWhereHas('seller', fn ($seller) => $seller->where('name', 'like', $term));
+                });
             })
             ->when($filters['category'] ?? null, function ($query, int $categoryId): void {
                 $query->where('category_id', $categoryId);

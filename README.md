@@ -112,15 +112,53 @@ The project includes design diagrams in `docs/`:
 
 ## Screenshots
 
-The checked-in screenshots show the public catalog and a product detail page from the seeded local application. Capture the customer cart/checkout, order tracking, seller order management, administrator shipment assignment, and courier delivery queue during the video walkthrough. Do not include real customer data or payment details.
+The following screens were captured from the seeded local application and cover the main presentation walkthrough for each role. They use demo records only.
 
-### Product catalog
+### Public storefront
 
-![Cebu Market catalog showing search, category browsing, sorting, and demo products](docs/screenshots/catalog.png)
+| Product catalog | Product details |
+| --- | --- |
+| ![Cebu Market catalog with search, categories, sorting, and demo products](docs/screenshots/catalog.png) | ![Product details showing description, seller, price, and stock](docs/screenshots/product-details.png) |
 
-### Product details
+| Sign in | Registration |
+| --- | --- |
+| ![Marketplace sign-in form](docs/screenshots/login.png) | ![Customer account registration form](docs/screenshots/registration.png) |
 
-![Bluetooth Earbuds detail page showing seller, price, stock, and add-to-cart prompt](docs/screenshots/product-details.png)
+### Customer journey
+
+| Customer dashboard | Shopping cart | Checkout |
+| --- | --- | --- |
+| ![Customer dashboard with account activity and order information](docs/screenshots/customer-dashboard.png) | ![Customer cart showing selected product and quantity](docs/screenshots/customer-cart.png) | ![Checkout form for recipient and delivery details](docs/screenshots/customer-checkout.png) |
+
+| Demo payment | Order tracking |
+| --- | --- |
+| ![Simulated payment choices for a demo order](docs/screenshots/customer-payment.png) | ![Customer order detail and delivery progress timeline](docs/screenshots/customer-order-tracking.png) |
+
+![Customer product review form available after delivery](docs/screenshots/customer-review.png)
+
+### Seller workflow
+
+| Seller listings | Edit product listing |
+| --- | --- |
+| ![Seller product listings with management actions](docs/screenshots/seller-listings.png) | ![Seller edit form for product details, price, stock, category, and status](docs/screenshots/seller-product-edit.png) |
+
+| Seller orders list | Order fulfillment |
+| --- | --- |
+| ![Seller orders list showing customer, date, status, and total](docs/screenshots/seller-orders-list.png) | ![Seller order detail with the ready-for-dispatch action](docs/screenshots/seller-order-fulfillment.png) |
+
+### Administrator workflow
+
+| Admin dashboard | Category management | Shipment assignment |
+| --- | --- | --- |
+| ![Administrator dashboard with marketplace activity totals](docs/screenshots/admin-dashboard.png) | ![Administrator category management list and actions](docs/screenshots/admin-categories.png) | ![Administrator form to assign a courier and tracking number](docs/screenshots/admin-shipment-assignment.png) |
+
+The administrator dashboard is the application's current analytics view. It shows marketplace activity totals; a separate report or export module is not included.
+
+### Courier workflow
+
+| Delivery queue | Delivered shipment |
+| --- | --- |
+| ![Courier delivery queue showing assigned shipments and available status actions](docs/screenshots/courier-deliveries.png) | ![Courier view showing a delivered shipment and tracking details](docs/screenshots/courier-delivered.png) |
 
 ## Installation and setup
 

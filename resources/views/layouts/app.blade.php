@@ -9,7 +9,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="{{ asset('css/storefront.css') }}" rel="stylesheet">
 </head>
-<body>
+<body class="{{ request()->routeIs('home') && ! request()->filled('search') && ! request()->filled('category') ? 'store-home' : '' }}">
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <div class="announcement-bar">
     <div class="container announcement-bar__inner">Good finds from local sellers, picked for everyday life.</div>
 </div>
@@ -50,7 +51,7 @@
             <form class="site-search flex-grow-1" method="GET" action="{{ route('products.index') }}" role="search">
                 <label class="visually-hidden" for="site-search">Search products</label>
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                <input id="site-search" name="search" type="search" value="{{ request('search') }}" placeholder="Search products and finds...">
+                <input id="site-search" name="search" type="search" value="{{ request('search') }}" placeholder="Search the market">
                 <button type="submit">Search</button>
             </form>
 
@@ -77,7 +78,7 @@
     </div>
 </nav>
 
-<main class="container page-shell">
+<main class="container page-shell" id="main-content" tabindex="-1">
     @if (session('status'))
         <div class="alert alert-success alert-dismissible fade show status-panel" role="status">
             {{ session('status') }}
@@ -112,5 +113,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ asset('js/storefront.js') }}" defer></script>
 </body>
 </html>

@@ -12,11 +12,13 @@
                 @csrf
                 <div class="mb-3">
                     <label class="form-label" for="email">Email</label>
-                    <input class="form-control" id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" required autofocus>
+                    <input class="form-control @error('email') is-invalid @enderror" id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" required autofocus @if ($errors->has('email')) aria-invalid="true" aria-describedby="email-error" @endif>
+                    @error('email')<div class="invalid-feedback" id="email-error">{{ $message }}</div>@enderror
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="password">Password</label>
-                    <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+                    <input class="form-control @error('password') is-invalid @enderror" id="password" name="password" type="password" autocomplete="current-password" required @if ($errors->has('password')) aria-invalid="true" aria-describedby="password-error" @endif>
+                    @error('password')<div class="invalid-feedback" id="password-error">{{ $message }}</div>@enderror
                 </div>
                 <div class="form-check mb-4">
                     <input class="form-check-input" id="remember" name="remember" type="checkbox" value="1">

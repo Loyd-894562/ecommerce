@@ -5,7 +5,7 @@
 @section('content')
 <div class="section-heading mb-0">
     <div><span class="muted-label">Your picks</span><h1 class="h2 mt-1 mb-0">Shopping cart</h1></div>
-    <a class="btn btn-outline-primary btn-sm" href="{{ route('products.index') }}">Keep browsing</a>
+    <a class="btn btn-outline-primary btn-sm cart-page__browse" href="{{ route('products.index') }}">Keep browsing</a>
 </div>
 
 @include('partials.checkout-steps', ['currentStep' => 1])
@@ -22,7 +22,19 @@
     </div>
 @else
     <div class="row g-4 align-items-start">
-        <div class="col-lg-8">
+        <aside class="col-lg-4 order-1 order-lg-2" aria-labelledby="cart-summary-heading">
+            <div class="card card-body summary-card p-3 p-md-4">
+                <h2 class="h4 mt-1" id="cart-summary-heading">Order summary</h2>
+                <div class="summary-row"><span>Subtotal</span><strong>&#8369;{{ number_format($cart->calculateTotal(), 2) }}</strong></div>
+                <div class="summary-row"><span>Shipping</span><strong>Included</strong></div>
+                <div class="summary-total"><span>Total</span><span>&#8369;{{ number_format($cart->calculateTotal(), 2) }}</span></div>
+                <p class="small text-secondary mt-3">Stock is checked again at checkout. Payment is simulated for this demo.</p>
+                <a class="btn btn-primary w-100 py-2" href="{{ route('checkout.create') }}">Continue to delivery</a>
+                <div class="text-center small text-secondary mt-3">No payment details are collected on this screen.</div>
+            </div>
+        </aside>
+
+        <div class="col-lg-8 order-2 order-lg-1">
             <div class="card overflow-hidden">
                 @foreach ($cart->items as $item)
                     <article class="cart-item">
@@ -39,12 +51,12 @@
                                     @method('PATCH')
                                     <label class="visually-hidden" for="quantity-{{ $item->id }}">Quantity for {{ $item->product->name }}</label>
                                     <input class="form-control form-control-sm cart-item__quantity" id="quantity-{{ $item->id }}" name="quantity" type="number" min="1" max="100" value="{{ $item->quantity }}">
-                                    <button class="btn btn-sm btn-outline-secondary" type="submit">Update</button>
+                                    <button class="btn btn-sm btn-outline-secondary cart-item__action" type="submit">Update</button>
                                 </form>
                                 <form method="POST" action="{{ route('cart.items.destroy', $item) }}">
                                     @csrf
                                     @method('DELETE')
-                                    <button class="btn btn-sm btn-link text-secondary px-1" type="submit">Remove</button>
+                                    <button class="btn btn-sm btn-link text-secondary cart-item__remove" type="submit">Remove</button>
                                 </form>
                             </div>
                         </div>
@@ -52,21 +64,9 @@
                     </article>
                 @endforeach
             </div>
-            <a class="d-inline-block mt-3 text-decoration-none fw-semibold" href="{{ route('products.index') }}">&larr; Continue shopping</a>
+            <a class="cart-page__continue mt-3 text-decoration-none fw-semibold" href="{{ route('products.index') }}">&larr; Continue shopping</a>
         </div>
 
-        <aside class="col-lg-4" aria-labelledby="cart-summary-heading">
-            <div class="card card-body summary-card p-3 p-md-4">
-                <span class="muted-label">Almost yours</span>
-                <h2 class="h4 mt-1" id="cart-summary-heading">Order summary</h2>
-                <div class="summary-row"><span>Subtotal</span><strong>&#8369;{{ number_format($cart->calculateTotal(), 2) }}</strong></div>
-                <div class="summary-row"><span>Shipping</span><strong>Included</strong></div>
-                <div class="summary-total"><span>Total</span><span>&#8369;{{ number_format($cart->calculateTotal(), 2) }}</span></div>
-                <p class="small text-secondary mt-3">Stock is checked again at checkout. Payment is simulated for this demo.</p>
-                <a class="btn btn-primary w-100 py-2" href="{{ route('checkout.create') }}">Continue to delivery</a>
-                <div class="text-center small text-secondary mt-3">No payment details are collected on this screen.</div>
-            </div>
-        </aside>
     </div>
 @endif
 @endsection

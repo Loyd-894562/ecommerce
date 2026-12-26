@@ -13,10 +13,17 @@
     </ol>
 </nav>
 
-<section class="row g-4 g-xl-5 align-items-start" aria-labelledby="product-title">
+<section class="row g-4 g-xl-5 align-items-start" aria-labelledby="product-title" data-reveal>
     <div class="col-lg-6">
         <div class="product-detail-art-wrap">
-            @include('products._product-art', ['product' => $product, 'modifier' => 'product-detail-art-photo', 'loading' => 'eager', 'fetchPriority' => 'high', 'sizes' => '(max-width: 991px) 100vw, 50vw'])
+            @if ($product->image_path)
+                <button class="product-detail-image-trigger" type="button" data-product-image-open aria-label="View a larger photo of {{ $product->name }}" aria-haspopup="dialog">
+                    @include('products._product-art', ['product' => $product, 'modifier' => 'product-detail-art-photo', 'loading' => 'eager', 'fetchPriority' => 'high', 'sizes' => '(max-width: 991px) 100vw, 50vw'])
+                    <span class="product-detail-image-hint" aria-hidden="true">View larger</span>
+                </button>
+            @else
+                @include('products._product-art', ['product' => $product, 'modifier' => 'product-detail-art-photo', 'loading' => 'eager', 'fetchPriority' => 'high', 'sizes' => '(max-width: 991px) 100vw, 50vw'])
+            @endif
         </div>
     </div>
     <div class="col-lg-6">
@@ -81,7 +88,16 @@
     </div>
 </section>
 
-<section class="review-section" id="reviews" aria-labelledby="reviews-heading">
+@if ($product->image_path)
+    <dialog class="product-image-dialog" data-product-image-dialog aria-label="Larger product photo">
+        <div class="product-image-dialog__content">
+            <button class="product-image-dialog__close" type="button" data-product-image-close>Close photo</button>
+            <img data-product-image-dialog-img alt="{{ $product->name }}">
+        </div>
+    </dialog>
+@endif
+
+<section class="review-section" id="reviews" aria-labelledby="reviews-heading" data-reveal>
     <div class="section-heading">
         <div><span class="muted-label">From the community</span><h2 id="reviews-heading">Customer reviews</h2></div>
         @if ($product->reviews_count > 0)
